@@ -1,0 +1,56 @@
+{
+  // ==========================================================================
+  // Zendesk MCP Server - Wrangler Configuration
+  // ==========================================================================
+  //
+  // MULTI-TENANT ARCHITECTURE:
+  // This server supports multiple tenants. Credentials are passed via request
+  // headers, NOT stored as wrangler secrets. This allows a single deployment
+  // to serve multiple customers.
+  //
+  // Required Headers:
+  // - X-Zendesk-Subdomain: Your Zendesk subdomain (e.g., 'mycompany')
+  // - X-Zendesk-Email: Agent email address
+  // - X-Zendesk-API-Token: Zendesk API token
+  // ==========================================================================
+
+  "name": "primrose-mcp-zendesk",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // ==========================================================================
+  // Environment Variables (server-wide configuration, not per-tenant)
+  // ==========================================================================
+  "vars": {
+    "CHARACTER_LIMIT": "50000",
+    "DEFAULT_PAGE_SIZE": "20",
+    "MAX_PAGE_SIZE": "100"
+  },
+
+  // ==========================================================================
+  // Multi-Tenant Authentication (via Request Headers)
+  // ==========================================================================
+  //
+  // Tenant credentials are passed via HTTP headers on each request:
+  //
+  // Required:
+  //   X-Zendesk-Subdomain: Your Zendesk subdomain
+  //   X-Zendesk-Email: Agent email for authentication
+  //   X-Zendesk-API-Token: API token (found in Admin > Channels > API)
+  //
+  // Alternative (OAuth):
+  //   X-Zendesk-Access-Token: OAuth access token
+
+  // ==========================================================================
+  // Development
+  // ==========================================================================
+  "dev": {
+    "port": 8787,
+    "local_protocol": "http"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
